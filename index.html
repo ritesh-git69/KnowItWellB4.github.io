@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>KnowItWellB4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#2f3bff;--bg:#f5f6fa;--fg:#14162b;--s:#fff;--l:#d9dbe8;--d:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overscroll-behavior:none}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#spot{position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='3' cy='3' r='1.6' fill='%232f3bff'/%3E%3C/svg%3E");clip-path:circle(0 at 0 0);opacity:.35}
+#wrap{position:relative;max-width:760px;margin:auto;padding:0 16px env(safe-area-inset-bottom)}
+header{display:grid;place-content:center;min-height:100vh;min-height:100svh;text-align:center;transition:min-height 1s cubic-bezier(.7,0,.2,1)}
+h1{font:800 clamp(2.2rem,11.5vw,6rem)/1 var(--d);letter-spacing:-.04em;transition:font-size 1s cubic-bezier(.7,0,.2,1);animation:in .7s both}
+.ready header{min-height:104px}.ready h1{font-size:clamp(1.8rem,7vw,2.8rem)}
+@keyframes in{from{opacity:0;transform:scale(.7)}}
+.rv{opacity:0;transform:translateY(24px);transition:.6s;visibility:hidden}.ready .rv{opacity:1;transform:none;visibility:visible}
+.lead{text-align:center;margin-bottom:28px;transition-delay:.7s}
+#list{transition-delay:1s}
+.c{border-bottom:1px solid var(--l)}
+.c>button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:16px 4px;font-weight:600}
+.c>button span{flex:1}.c small{font-weight:400;white-space:nowrap}
+.c svg{width:22px;height:22px;fill:none;stroke:var(--a);stroke-width:2.5;flex:none}
+.c path{d:path("M11 4 L11 11 L11 18 M4 11 L18 11");transition:d .35s,transform .35s}
+.c.done path{d:path("M4 11 L9 16 L18 6 M9 16 L9 16")}
+.c.open:not(.done) path{transform:rotate(45deg);transform-origin:center}
+.box{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}.open .box{grid-template-rows:1fr}
+.box>div{overflow:hidden;visibility:hidden;transition:visibility .4s}.open .box>div{visibility:visible}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:2px 4px 18px}
+label{font-size:.85rem}input{width:100%;padding:12px;border:2px solid var(--l);border-radius:10px;background:var(--s);font-size:1.1rem;margin-top:4px}
+input:focus{border-color:var(--a);outline:0}input[aria-invalid=true]{border-style:dashed;border-color:var(--fg)}
+.btn{background:var(--a);color:#fff;border:0;border-radius:99px;padding:16px 34px;font:800 1.15rem var(--d);transition:transform .25s cubic-bezier(.2,1.8,.4,1);touch-action:manipulation}
+.cta{text-align:center;padding:30px 0}#msg{min-height:1.5em;margin-top:10px;font-weight:600}
+#out{scroll-margin-top:16px}
+.sk i{display:block;height:44px;border-radius:8px;background:var(--l);margin:10px 0;animation:p .8s infinite alternate}@keyframes p{to{opacity:.35}}
+.score{text-align:center;padding:16px}.score b{display:block;font:800 clamp(5rem,28vw,10rem)/1 var(--d);color:var(--a);font-variant-numeric:tabular-nums}
+.sort{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.sort button{border:2px solid var(--a);background:none;border-radius:99px;padding:6px 16px}.sort [aria-pressed=true]{background:var(--a);color:#fff}
+.r{display:grid;grid-template-columns:1fr 3.2em 2.2em 3em;gap:8px;padding:12px 4px;border-bottom:1px solid var(--l);text-align:right;align-items:center}.r span:first-child{text-align:left}.r.h{font-size:.8rem;font-weight:600}
+footer{text-align:center;padding:50px 0 28px;font-size:.85rem;transition-delay:1.3s}footer button{margin-bottom:18px;font-size:1rem;padding:12px 24px}
+dialog{margin:auto;width:min(360px,92vw);max-height:92dvh;border:0;border-radius:22px;padding:18px;background:var(--s);color:var(--fg);text-align:center}
+dialog[open]{animation:in .4s cubic-bezier(.2,1.4,.4,1)}
+dialog::backdrop{background:rgba(20,22,43,.3);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+dialog img{width:100%;height:min(300px,38dvh);object-fit:cover;border-radius:14px}
+textarea{width:100%;height:90px;margin:10px 0;padding:12px;border:2px solid var(--l);border-radius:12px;background:var(--s);resize:none}
+#x{position:absolute;right:26px;top:26px;width:34px;height:34px;border:0;border-radius:50%;background:var(--s);z-index:1}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.me{min-height:45vh;min-height:45svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;border-top:1px solid var(--l);margin-top:36px;padding:48px 0;font-size:1.05rem}
+.me strong{font:800 clamp(1.8rem,8vw,3rem)/1.1 var(--d)}
+.me a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
+.me i{color:var(--a);font-size:1.6rem}
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head><body>
+<div id="spot"></div>
+<main id="wrap">
+<header><h1>KnowItWellB4</h1></header>
+<p class="lead rv">KnowItWellB4 is where you get to know your predicted SGPA for 3rd sem before the results do.</p>
+<section id="list" class="rv"></section>
+<div class="cta rv"><button class="btn mag" id="go">Predict the SGPA</button><p id="msg" role="status"></p></div>
+<section id="out" aria-live="polite"></section>
+<footer class="rv"><button class="btn mag" id="fb">Give feedback</button><p>Unofficial prediction tool, not affiliated with or endorsed by the university.</p>
+<div class="me"><strong>Ritesh</strong>
+<a href="mailto:riteshmengjiop1@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>riteshmengjiop1@gmail.com</a>
+<a href="https://www.instagram.com/riteshhatesritesh?utm_source=ig_web_button_share_sheet&amp;knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Ritesh on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></div></footer>
+</main>
+<dialog id="pop" aria-label="Feedback"><button id="x" aria-label="Close">✕</button>
+<img src="cat.jpeg" alt="Happy kitten">
+<textarea id="t" maxlength="1000" placeholder="Aapka rebhiew chahiye mujhee !..." aria-label="Anonymous feedback"></textarea>
+<button class="btn mag" id="send">Send anonymously</button><p id="st" role="status"></p></dialog>
+<canvas id="cv"></canvas>
+<script>
+// Paste your Google Form details here so comments get recorded (see README)
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSddBUbc_qApGGOLZAZl1VvBxwZuOf7F51Kh_ON2zNWyDqZKnw/formResponse", ENTRY_ID="entry.503435193";
+const C=[["Probability, Random Variables and Statistics",3],["Computer Architecture and Microcontroller",4],["Database Management System",3],["Exploratory Data Analysis and Data Visualization",2,1],["Design and Analysis of Algorithms",4],["DAA Lab",1,1],["Full Stack Development I",2,1],["DBMS Lab",1,1],["Communication I",1,1]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("#list").innerHTML=C.map(([n,c,lab],i)=>`<div class="c"><button aria-expanded="false"><svg viewBox="0 0 22 22"><path d="M11 4V18M4 11H18"/></svg><span>${n}</span><small>${c} cr</small></button><div class="box"><div><div class="in">${[["CIA",lab?80:50],[lab?"Final":"Endsem",lab?20:100]].map(([l,m])=>`<label>${l} (out of ${m})<input type="number" inputmode="decimal" min="0" max="${m}" step="any"></label>`).join("")}</div></div></div></div>`).join("");
+setTimeout(()=>document.body.classList.add("ready"),calm?0:1200);
+$$(".c").forEach(c=>{const b=c.querySelector("button"),f=[...c.querySelectorAll("input")];
+b.onclick=()=>b.setAttribute("aria-expanded",c.classList.toggle("open"));
+c.oninput=()=>{f.forEach(x=>x.setAttribute("aria-invalid",!x.validity.valid));c.classList.toggle("done",f.every(x=>x.value!==""&&x.validity.valid));$("#out").innerHTML="";$("#msg").textContent="";clearTimeout(run);clearTimeout(timer)}});
+
+let run,timer,rows=[],asked=false;
+const grade=s=>s>90?["O",10]:s>80?["A",9]:s>70?["B",8]:s>60?["C",7]:s>50?["D",6]:s>=40?["E",5]:["F",0];
+$("#go").onclick=()=>{
+ rows=[];let err="";
+ $$(".c").forEach((el,i)=>{const [n,c,lab]=C[i],f=[...el.querySelectorAll("input")];
+  if(f.every(x=>x.value===""&&!x.validity.badInput))return;
+  if(!f.every(x=>x.value!==""&&x.validity.valid)){err=err||"Fix both marks for "+n;el.classList.add("open");return}
+  const s=+f[0].value+(lab?+f[1].value:f[1].value/2),[g,p]=grade(s);rows.push({n,c,s:+s.toFixed(2),g,p:p*c,i})});
+ if(!err&&!rows.length)err="Enter marks for at least one subject";
+ $("#msg").textContent=err;clearTimeout(run);clearTimeout(timer);$("#out").innerHTML="";if(err)return;
+ boom();$("#out").innerHTML='<div class="sk" aria-label="Calculating"><i></i><i></i><i></i><i></i></div>';
+ $("#out").scrollIntoView({behavior:"smooth"});run=setTimeout(show,900)};
+function show(){
+ const cr=rows.reduce((a,r)=>a+r.c,0),pt=rows.reduce((a,r)=>a+r.p,0),fail=rows.filter(r=>!r.p).length;
+ $("#out").innerHTML=`<div class="score">Predicted SGPA<b id="n">0.00</b><p><span data-n="${cr}">0</span>/21 credits entered, <span data-n="${pt}">0</span> credit points${fail?`, ${fail} failed`:""}</p></div><div class="sort">${[["i","Course order"],["s","Marks"],["c","Credits"],["p","Points"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k=="i"}">${l}</button>`).join("")}</div><div class="r h"><span>Subject</span><span>Marks</span><span>Gr.</span><span>Points</span></div><div id="tb">${rows.map(r=>`<div class="r" data-i="${r.i}"><span>${r.n}</span><span>${r.s}</span><b>${r.g}</b><span>${r.p}</span></div>`).join("")}</div>`;
+ count($("#n"),pt/cr,2);$$("[data-n]").forEach(e=>count(e,+e.dataset.n,0));
+ $$(".sort button").forEach(b=>b.onclick=()=>{const k=b.dataset.k,els=$$("#tb .r"),old=new Map(els.map(e=>[e,e.offsetTop]));
+  $$(".sort button").forEach(x=>x.setAttribute("aria-pressed",x==b));
+  [...rows].sort((x,y)=>k=="i"?x.i-y.i:y[k]-x[k]).forEach(r=>$("#tb").append(els.find(e=>e.dataset.i==r.i)));
+  if(!calm)els.forEach(e=>e.animate([{transform:`translateY(${old.get(e)-e.offsetTop}px)`},{transform:"none"}],{duration:450,easing:"ease-out"}))});
+ if(!asked)timer=setTimeout(open,30000)}
+function count(el,to,d){const t0=performance.now();(function f(t){const k=calm?1:Math.min(1,Math.max(0,(t-t0)/1300));el.textContent=(to*(1-(1-k)**3)).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)}
+
+function boom(){if(calm)return;const cv=$("#cv"),x=cv.getContext("2d"),r=$("#go").getBoundingClientRect();cv.width=innerWidth;cv.height=innerHeight;
+ let P=Array.from({length:90},()=>({x:r.x+r.width/2,y:r.y,u:(Math.random()-.5)*13,v:-Math.random()*13-3,a:Math.random()*6,c:Math.random()<.7?"#2f3bff":"#14162b"})),n=0;
+ (function f(){x.clearRect(0,0,cv.width,cv.height);if(++n>110)return;P.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.4;p.u*=.98;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-4,-3,8,6);x.restore()});requestAnimationFrame(f)})()}
+
+const pop=$("#pop");function open(){asked=true;clearTimeout(timer);if(!pop.open)pop.showModal()}
+$("#fb").onclick=open;$("#x").onclick=()=>pop.close();pop.onclick=e=>{if(e.target==pop){const r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}};
+$("#send").onclick=async()=>{const v=$("#t").value.trim(),st=$("#st");
+ if(!v)return st.textContent="Write a comment first";
+ if(!FORM_URL||!ENTRY_ID)return st.textContent="Feedback isn't switched on yet";
+ st.textContent="Sending…";
+ try{await fetch(FORM_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({[ENTRY_ID]:v})});st.textContent="Sent. Thank you!";$("#t").value=""}catch{st.textContent="Not sent. Check your connection and try again."}};
+
+addEventListener("pointermove",e=>$("#spot").style.clipPath=`circle(130px at ${e.clientX}px ${e.clientY}px)`);
+$$(".mag").forEach(b=>{b.onpointermove=e=>{if(calm||e.pointerType!="mouse")return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.x-r.width/2)*.25}px,${(e.clientY-r.y-r.height/2)*.4}px)`};b.onpointerleave=()=>b.style.transform=""});
+
+// Elastic overscroll at the top and bottom edges
+const w=$("#wrap");let y0,pull=0,back;
+const edge=d=>d>0?scrollY<=0:innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+function stretch(v){pull=Math.max(-90,Math.min(90,v));w.style.transition="none";w.style.transform=`translateY(${pull}px)`}
+function snap(){pull=0;w.style.transition="transform .55s cubic-bezier(.2,1.7,.4,1)";w.style.transform=""}
+addEventListener("touchstart",e=>y0=e.touches[0].clientY,{passive:true});
+addEventListener("touchmove",e=>{const d=e.touches[0].clientY-y0;if(!calm&&!pop.open&&edge(d))stretch(d*.3);else if(pull)snap()},{passive:true});
+addEventListener("touchend",snap);addEventListener("touchcancel",snap);
+addEventListener("wheel",e=>{if(calm||pop.open||!edge(-e.deltaY))return;stretch(pull-e.deltaY*.12);clearTimeout(back);back=setTimeout(snap,120)},{passive:true});
+</script></body></html>
